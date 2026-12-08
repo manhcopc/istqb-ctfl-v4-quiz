@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Ôn Nhanh ISTQB CTFL v4.0 — Đề 4–10 & 19 Câu Nối</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card2: #273549;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --ok: #4ade80;
+    --warn: #fbbf24;
+    --bad: #f87171;
+  }
+  body.light {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --card2: #f1f5f9;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --ok: #15803d;
+    --warn: #b45309;
+    --bad: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+  }
+  .top-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .title { font-weight: 800; font-size: 1rem; color: var(--accent); }
+  .btns { display: flex; gap: 6px; }
+  .btn {
+    border: 1px solid var(--border); background: var(--card2); color: var(--text);
+    padding: 5px 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+  }
+  .nav-pills {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-pills a {
+    white-space: nowrap; text-decoration: none; font-size: 0.82rem; font-weight: 600;
+    padding: 5px 11px; border-radius: 99px;
+    background: var(--card2); color: var(--text); border: 1px solid var(--border);
+  }
+  .nav-pills a:active, .nav-pills a:hover { border-color: var(--accent); color: var(--accent); }
+  main { max-width: 760px; margin: 0 auto; padding: 14px 12px 60px; }
+  h1 { font-size: 1.25rem; margin: 16px 0 10px; color: var(--accent); border-bottom: 2px solid var(--border); padding-bottom: 6px; scroll-margin-top: 96px; }
+  h2 { font-size: 1.02rem; margin: 14px 0 8px; color: var(--warn); }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 13px 14px; margin-bottom: 12px;
+  }
+  ul { margin: 6px 0 0; padding-left: 18px; }
+  li { margin-bottom: 7px; }
+  li:last-child { margin-bottom: 0; }
+  .kw { color: var(--accent); font-weight: 700; }
+  .ok { color: var(--ok); font-weight: 700; }
+  .bad { color: var(--bad); font-weight: 700; }
+  .code {
+    background: var(--card2); padding: 1px 6px; border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em;
+    border: 1px solid var(--border);
+  }
+  .formula {
+    background: var(--card2); border-left: 3px solid var(--accent);
+    padding: 8px 10px; border-radius: 6px; margin: 8px 0; font-size: 0.92rem;
+  }
+  .pair-tag {
+    display: inline-block; background: var(--card2); color: var(--ok);
+    border: 1px solid var(--border); padding: 1px 7px; border-radius: 6px;
+    font-size: 0.82rem; font-weight: 700; margin-left: 4px;
+  }
+  .search-box {
+    width: 100%; padding: 9px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    font-size: 0.95rem; margin-bottom: 12px;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-row">
+    <div class="title">📱 Ôn Nhanh ISTQB CTFL v4.0</div>
+    <div class="btns">
+      <a class="btn" href="./">📝 Làm Quiz</a>
+      <button class="btn" onclick="toggleTheme()" id="tbtn">☀️ Sáng</button>
+    </div>
+  </div>
+  <div class="nav-pills">
+    <a href="#de5-10">Đề 5 → 10</a>
+    <a href="#de4">Đề 4</a>
+    <a href="#cau-noi">19 Câu Nối</a>
+    <a href="#giai-thich">Giải thích 7 Nhóm</a>
+  </div>
+</header>
+
+<main>
+  <input id="search" class="search-box" type="search" placeholder="🔍 Tìm nhanh từ khóa (vd: BVA, shift-left, scribe, Q3, 3-point...)" oninput="filterCards(this.value)">
+
+  <!-- PHẦN 1: ĐỀ 5 -> 10 -->
+  <h1 id="de5-10">PHẦN 1: Tóm tắt cấp tốc Đề 5 → Đề 10 (178 câu)</h1>
+
+  <div class="card">
+    <h2>1. Chương 1: Nền tảng, Quy trình &amp; Vai trò</h2>
+    <ul>
+      <li><span class="kw">Absence-of-errors fallacy</span> (Đ5): Tìm thấy ít bug <span class="bad">KHÔNG</span> đảm bảo phần mềm thành công (nếu sai nhu cầu người dùng).</li>
+      <li><span class="kw">Error → Defect → Failure</span> (Đ8): Dev mắc lỗi (<em>mistake/error</em>) → tạo <em>defect/fault</em> trong code → <em>chỉ khi defect được thực thi</em> mới có thể <em>fail</em>.</li>
+      <li><span class="kw">Testing vs Debugging</span> (Đ6, Đ7): Tester phát hiện lỗi → <b>Developer</b> tái lập, chẩn đoán (root cause) &amp; sửa → Tester chạy <span class="kw">confirmation testing</span>.</li>
+      <li><span class="kw">QA vs QC</span> (Đ6, Đ9, Đ10): <b>QA</b> = hướng <b>quy trình</b> (<em>process-oriented</em>, phòng ngừa lỗi). <b>QC</b> = hướng <b>sản phẩm</b> (<em>product-oriented</em>, gồm testing &amp; review).</li>
+      <li><span class="kw">Quy trình test &amp; Testware</span> (Đ5, Đ6, Đ7, Đ10):<br>
+        <span class="code">Planning</span> (xác định <b>exit criteria</b>) → <span class="code">Monitoring &amp; Control</span> → <span class="code">Analysis</span> → <span class="code">Design</span> → <span class="code">Implementation</span> (tạo <b>test procedures, test suites, automated scripts</b>, dựng môi trường — <span class="bad">KHÔNG</span> bao gồm chạy test) → <span class="code">Execution</span> → <span class="code">Completion</span>.<br>
+        <b>Test case</b> = preconditions, inputs, expected results; <b>Test procedure</b> = <b>trình tự các bước thực thi</b>.</li>
+      <li><span class="kw">2 vai trò chính (CTFL v4.0)</span> (Đ10): <b>Test management role</b> &amp; <b>Testing role</b>.</li>
+      <li><span class="kw">Whole-team vs Độc lập</span> (Đ5, Đ7, Đ8, Đ9, Đ10): Whole-team = chất lượng là trách nhiệm <b>cả nhóm</b>. Nhược điểm độc lập: Dev ỷ lại, team test bị đổ lỗi gây trễ. Tăng độc lập ít tốn phí: <b>cross-testing</b> (dev khác test code đồng nghiệp). Mua COTS kế toán: cần <b>tester + chuyên gia nghiệp vụ</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>2. Chương 2: SDLC, Shift-left, Test Levels/Types &amp; Bảo trì</h2>
+    <ul>
+      <li><span class="kw">SDLC</span> (Đ6, Đ10): <b>Waterfall</b> <span class="bad">không</span> hỗ trợ early testing. <b>Iterative/Incremental</b>: mỗi increment mới phải kèm <b>regression testing</b>.</li>
+      <li><span class="kw">Shift-left</span> (Đ10): Review yêu cầu trước khi code + viết test trước code + CI kèm static analysis mỗi commit + test phi chức năng sớm.</li>
+      <li><span class="kw">ATDD vs BDD</span> (Đ8, Đ9, Đ10): <b>ATDD</b> = cả nhóm viết acceptance test từ acceptance criteria trước khi code. <b>BDD</b> = kịch bản <span class="code">Given / When / Then</span>.</li>
+      <li><span class="kw">DevOps / CI</span> (Đ9): Lợi ích lớn nhất = <b>fast feedback</b> (phát hiện lỗi/regression sau vài phút commit).</li>
+      <li><span class="kw">Retrospective</span> (Đ10): Họp cuối sprint/dự án để cải tiến liên tục quy trình &amp; hiệu quả test.</li>
+      <li><span class="kw">System vs Integration vs Acceptance</span> (Đ5–Đ8): <b>System</b> kiểm tra cả functional + non-functional của toàn hệ thống (không phải giao tiếp nhiều hệ thống — đó là <b>System Integration</b>). <b>Acceptance</b> diễn ra trước khi release; <em>Regulatory acceptance</em> kiểm tra tuân thủ luật định.</li>
+      <li><span class="kw">Non-functional (ISO 25010)</span> (Đ6, Đ8, Đ10): <em>Performance efficiency, Security, Usability, Reliability, Portability</em> (đo thời gian lưu file; 100 user đồng thời → <b>Load testing</b>).</li>
+      <li><span class="kw">Maintenance Testing</span> (Đ6, Đ7, Đ8, Đ10): 3 nguyên nhân = <b>Modification</b> (nâng cấp OS/sửa đổi), <b>Migration</b> (chuyển nền tảng), <b>Retirement</b> (ngừng hệ thống → test <b>data migration &amp; data archiving/retrieval</b>). Impact analysis khó khi đặc tả cũ/thiếu, testware không bảo trì, thiếu traceability.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>3. Chương 3: Static Testing &amp; Reviews</h2>
+    <ul>
+      <li><span class="kw">Static testing</span> = <b>Reviews</b> + <b>Static analysis</b> bằng công cụ; áp dụng cho hầu hết mọi work product đọc được. Lợi ích lớn nhất: tìm lỗi sớm → <b>giảm chi phí &amp; thời gian</b>.</li>
+      <li><span class="kw">Static analysis</span> (Đ5, Đ6, Đ8): Tìm được vi phạm coding standards, biến chưa gán, dead/unreachable code, lỗi bảo mật. <span class="bad">BẪY: KHÔNG đo được code coverage</span> (đó là dynamic testing). Khác Peer review: static analysis chỉ soi kỹ thuật code.</li>
+      <li><span class="kw">5 bước Formal Review</span> (Đ5, Đ6): <span class="code">Plan → Initiate review → Individual review → Issue communication &amp; analysis → Fix &amp; report</span>.</li>
+      <li><span class="kw">Loại Review &amp; Vai trò</span>: <b>Walkthrough</b> (Author dẫn dắt), <b>Inspection</b> (trang trọng nhất, Moderator được đào tạo khác Author, có checklist &amp; metrics), <b>Scribe</b> (ghi chép/tổng hợp lỗi).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>4. Chương 4: Kỹ thuật Test &amp; Công thức tính nhanh</h2>
+    <ul>
+      <li><span class="kw">Phân loại CTFL v4.0</span> (Đ7, Đ9, Đ10): Black-box (EP, BVA, Decision Table, State Transition) · White-box (Statement, Branch) · Experience-based (Error Guessing, <b>Exploratory</b> = <em>reactive</em> + <em>time-box &amp; test charter</em>, <b>Checklist-based</b> = cập nhật định kỳ) · Collaboration-based (mục tiêu chính = <b>defect avoidance</b>).</li>
+      <li><span class="kw">Equivalence Partitioning (EP)</span>: Phân vùng không chồng lấn, không rỗng. Gộp nhiều giá trị <b>valid</b> được, nhưng <b>invalid</b> nên test riêng từng cái để tránh <em>masking</em>. Độ phủ = <span class="code">số phân vùng đã test / tổng số phân vùng</span> (vd 3/4 = <b>75%</b>).</li>
+      <li><span class="kw">BVA 2-value vs 3-value</span> (Đ5, Đ8, Đ10):
+        <div class="formula">
+          • <b>2-value</b> <span class="code">[1..5]</span> → <span class="code">{0, 1, 5, 6}</span> · <span class="code">[1..60]</span> → <span class="code">{0, 1, 60, 61}</span><br>
+          • <b>3-value</b> <span class="code">[18..30]</span> → <span class="code">{17, 18, 19, 29, 30, 31}</span> (bắt được lỗi gõ nhầm <span class="code">&gt;</span> thay vì <span class="code">&gt;=</span>)
+        </div>
+      </li>
+      <li><span class="kw">Decision Table</span>: 3 điều kiện Boolean độc lập → bảng đầy đủ có <span class="code">2³ = 8 cột</span>.</li>
+      <li><span class="kw">State Transition</span>: <b>100% Valid Transitions (0-switch) ⇒ 100% All-States</b>. Ô trống / <span class="code">N</span> = Invalid transition. Đi qua 4/6 mũi tên = <b>66%</b>.</li>
+      <li><span class="kw">White-box (Statement vs Branch)</span>:
+        <div class="formula">
+          • <b>100% Branch ⇒ 100% Statement</b> (ngược lại <span class="bad">SAI</span>)<br>
+          • <b>80% Branch</b> <span class="bad">KHÔNG</span> đảm bảo 80% Statement (chỉ đúng ở 100%!)<br>
+          • <b>100% Branch</b> <span class="bad">KHÔNG</span> đảm bảo phủ hết mọi Path<br>
+          • Hệ thống <em>mission-critical</em> → <b>Multiple condition coverage</b><br>
+          • White-box tìm được code thừa/logic ngầm, <span class="bad">không</span> tìm được yêu cầu bị thiếu (omission).
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>5. Chương 5 &amp; 6: Quản lý, Rủi ro, Ước lượng &amp; Công cụ</h2>
+    <ul>
+      <li><span class="kw">Definition of Done (DoD)</span> (Đ8): Thiếu 1 tiêu chí = story <b>chưa Done</b>.</li>
+      <li><span class="kw">Test Pyramid</span>: Đáy nhiều <b>Unit test</b> (nhanh, cô lập), giữa API/Integration, đỉnh ít UI/E2E.</li>
+      <li><span class="kw">Testing Quadrants</span>: <b>Q1</b> (Unit auto) · <b>Q2</b> (Functional/BDD) · <b>Q3</b> (<b>Exploratory, Usability, UAT</b>) · <b>Q4</b> (Performance/Security).</li>
+      <li><span class="kw">3-Point Estimation (PERT)</span>: <span class="code">E = (a + 4m + b) / 6</span> · <span class="code">SD = (b - a) / 6</span> (vd: <span class="code">(6+4×9+18)/6 = 10</span>; <span class="code">(2+4×5+14)/6 = 6</span>).</li>
+      <li><span class="kw">Planning Poker</span>: Có điểm lệch (vd 13 vs 5) → <b>mời người cao nhất &amp; thấp nhất giải thích lý do</b>.</li>
+      <li><span class="kw">Xếp lịch phụ thuộc (depends on)</span>: Luôn chạy <b>test điều kiện tiên quyết trước</b>, rồi mới xét ưu tiên cao → thấp.</li>
+      <li><span class="kw">Risk</span>: Product risk = chất lượng/lỗi sản phẩm; Project risk = nhà cung cấp, tổ chức, nhân sự, tiến độ. <span class="code">Risk Level = Likelihood × Impact</span> (vd <span class="code">20% × $50,000 = $10,000</span>). Test <b>High Likelihood + High Impact</b> trước.</li>
+      <li><span class="kw">Defect Report</span>: Khách quan, có môi trường (vd <b>web browser</b>), <b>Severity</b>; <span class="bad">KHÔNG</span> dùng đánh giá năng lực tester, <span class="bad">KHÔNG</span> chỉ dev cách sửa code, <span class="bad">KHÔNG</span> viết yêu cầu mới. Khi chạy Exploratory testing: không có sẵn <b>Test case identifier</b>.</li>
+      <li><span class="kw">Tools</span>: Đưa tool vào tổ chức: phân tích quy trình → <b>Pilot project</b> → chỉnh quy trình → đào tạo → triển khai từng bước. <b>Data-driven</b> = tách dữ liệu khỏi script; <b>Keyword-driven</b> = tách cả hành động + dữ liệu. <b>Docker / VM</b> = <em>scalability &amp; deployment standardization</em>.</li>
+    </ul>
+  </div>
+
+  <!-- PHẦN 2: ĐỀ 4 -->
+  <h1 id="de4">PHẦN 2: Tóm tắt cấp tốc Đề 4 (37 câu)</h1>
+
+  <div class="card">
+    <ul>
+      <li><span class="kw">Error → Fault &amp; Root cause</span> (C7, C9, C16): Vội deadline gây <b>Error</b> → tạo <b>Fault/Defect</b>. Giảm giá 50% sai là <b>effect</b>, lý do sai requirement là <b>root cause</b>.</li>
+      <li><span class="kw">Tests wear out</span> (BS1): Chạy lặp lại mãi cùng 1 bộ test sẽ cùn → phải cập nhật/bổ sung test case &amp; test data mới.</li>
+      <li><span class="kw">Testing &amp; QA</span> (C8): Testing <b>là một phần</b> gắn với QA (nói tách rời khỏi QA là <span class="bad">SAI</span>). Mức độc lập thấp nhất (C13): người viết code tự test code mình.</li>
+      <li><span class="kw">Giao tiếp lỗi</span> (C29, BS5): Tester tìm lỗi, Dev thiết kế/xây dựng. Phê bình <b>work product, KHÔNG phê bình author</b>.</li>
+      <li><span class="kw">V-model &amp; Beta testing</span> (C6, C28, C31): V-model cho phép <b>test planning sớm nhất có thể</b>; gồm <em>Component testing</em>. <b>Beta testing</b> do khách hàng làm ngay tại <b>địa điểm của họ</b>.</li>
+      <li><span class="kw">Review</span> (C17, C24, C39): <em>Fixing &amp; reporting</em> = ghi nhận cập nhật trạng thái lỗi. <b>Technical review</b> = thảo luận, ra quyết định, giải quyết vấn đề kỹ thuật.</li>
+      <li><span class="kw">Error guessing &amp; EP</span> (C3, C4, C27): Error guessing có phương pháp = lập danh sách defect/failure tiềm ẩn rồi thiết kế test kích hoạt. Bài chuyển tiền (<span class="code">1–1999</span>, <span class="code">2000–5000</span>, <span class="code">&gt;5000</span>) → chọn <span class="code">0 – 100 – 2000 – 6000</span>.</li>
+      <li><span class="kw">White-box (Đề 4)</span> (C5, C11, C20, C34, C35): <span class="code">if–else</span> có print 2 nhánh → <b>Statement = 2, Decision = 2</b>. 3 lệnh <span class="code">if</span> độc lập (<span class="code">&lt;12, &gt;12, =12</span>) → <b>Decision = 3</b>. Các bài <span class="code">nested if</span> → <b>Decision = 3</b>.</li>
+      <li><span class="kw">Entry vs Exit Criteria</span> (C2): Ước lượng mật độ lỗi / độ tin cậy là <b>Exit criteria</b>, <span class="bad">KHÔNG</span> phải Entry criteria.</li>
+      <li><span class="kw">Risk Analysis &amp; Ước lượng</span> (BS2, BS3, BS4): Risk analysis = <b>Risk identification + Risk assessment</b>. Dùng tỉ lệ lịch sử (600 person-days) = <b>Estimation based on ratios</b>; lấy trung bình 3 sprint đầu dự đoán sprint sau = <b>Extrapolation</b>.</li>
+      <li><span class="kw">Tools (Đề 4)</span> (C18, C19, C21, C30): Đo % cấu trúc code = <b>Coverage measurement tools</b>; quản lý phiên bản testware = <b>Configuration management tools</b>; <em>Greater consistency &amp; repeatability</em> là lợi ích (không phải rủi ro); tung tool cho tất cả team cùng lúc sẽ gây thất bại.</li>
+    </ul>
+  </div>
+
+  <!-- PHẦN 3: 19 CÂU NỐI -->
+  <h1 id="cau-noi">PHẦN 3: Tổng hợp 19 câu nối (ABCD ↔ 1234) trên cả 16 đề</h1>
+
+  <div class="card">
+    <h2>Nhóm 1: Test Activities ↔ Testware / Tasks (4 câu)</h2>
+    <ul>
+      <li><b>ISTQB Set C – C5</b> <span class="pair-tag">1B, 2D, 3C, 4A</span><br>
+        Analysis (A) ↔ Prioritized test conditions (4) · Design (B) ↔ Coverage items (1) · Implementation (C) ↔ Test execution schedule (3) · Completion (D) ↔ Change requests (2)</li>
+      <li><b>ISTQB Set D – C4</b> <span class="pair-tag">1B, 2D, 3C, 4A</span><br>
+        Analysis (A) ↔ Evaluate test basis &amp; test object (4) · Design (B) ↔ Derive test cases (1) · Implementation (C) ↔ Organize into test procedures (3) · Completion (D) ↔ Identify reusable testware (2)</li>
+      <li><b>Đề 02 – C11</b> <span class="pair-tag">A-2, B-3, C-4, D-1</span><br>
+        Design (A) ↔ Xác định test data (2) · Implementation (B) ↔ Ưu tiên procedure &amp; <b>tạo</b> test data (3) · Execution (C) ↔ Chạy &amp; log (4) · Completion (D) ↔ Lưu trữ testware (1)</li>
+      <li><b>Đề 01 – C7</b> <span class="pair-tag">1A, 2C, 3B, 4D</span><br>
+        Test suite (1-A) · Test case (2-C: preconditions/inputs/expected) · Test script (3-B: chuỗi chỉ dẫn) · Test charter (4-D: Exploratory)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Nhóm 2: Test Levels ↔ Loại lỗi (2 câu)</h2>
+    <ul>
+      <li><b>ISTQB Set A – C13</b> <span class="pair-tag">1D, 2B, 3A, 4C</span><br>
+        Component (A) ↔ Logic in code (3) · Component Integration (B) ↔ Communication between components (2) · System (C) ↔ Incorrect business rules (4) · Acceptance (D) ↔ Deviates from user's business needs (1)</li>
+      <li><b>Đề 03 – C14</b> <span class="pair-tag">1=Comp, 2=Acc, 3=Int, 4=Sys</span><br>
+        Module riêng lẻ → Component · Không đặt trọng tâm tìm defect → Acceptance · Interfaces/interactions → Integration · Toàn bộ test object → System.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Nhóm 3: Quy trình Review (2 câu)</h2>
+    <ul>
+      <li><b>ISTQB Set B – C17</b> <span class="pair-tag">1C, 2B, 3A, 4D</span><br>
+        Planning (C) ↔ Quality characteristics &amp; exit criteria (1) · Initiation (B) ↔ Everyone has access (2) · Individual review (A) ↔ Anomalies identified (3) · Communication &amp; analysis (D) ↔ Anomalies discussed (4)</li>
+      <li><b>Đề 06 – C24</b> <span class="pair-tag">2-a, 4-a, 5-b, 6-c, 1-d, 3-d</span><br>
+        Planning (a): Estimate effort (2), Select people (4) · Initiate (b): Distribute material (5) · Comm &amp; analysis (c): Evaluate findings (6) · Fixing &amp; reporting (d): Create defect reports (1), Update defect status (3)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Nhóm 4: Vai trò &amp; Loại Review (3 câu)</h2>
+    <ul>
+      <li><b>ISTQB Set B – C18</b> <span class="pair-tag">1B, 2D, 3A, 4C</span><br>
+        Scribe (1) ↔ Records info/decisions/anomalies (B) · Review leader (2) ↔ Overall responsibility (D) · Facilitator (3) ↔ Effective meetings &amp; safe env (A) · Manager (4) ↔ Decides what to review &amp; provides resources (C)</li>
+      <li><b>ISTQB Set C – C17</b> <span class="pair-tag">1A, 2D, 3C, 4B</span><br>
+        Technical review (1) ↔ Consensus, new ideas, motivating authors (A) · Informal (2) ↔ No formal process (D) · Inspection (3) ↔ Formal, detecting defects + metrics (C) · Walkthrough (4) ↔ Educating reviewers (B)</li>
+      <li><b>Đề 06 – C25</b> <span class="pair-tag">a-2; b-4; c-3; d-1</span><br>
+        Pair review (a-2: Informal) · Walkthrough (b-4: Training) · Technical review (c-3: Quality &amp; brainstorm) · Inspection (d-1: Formal)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Nhóm 5: Kỹ thuật Test &amp; Regression/Confirmation (3 câu)</h2>
+    <ul>
+      <li><b>Đề 02 – C20</b> <span class="pair-tag">Black: 4,5 | White: 1,2 | Exp: 3</span><br>
+        Black-box: sai lệch yêu cầu (4), user story (5). White-box: độ phủ cấu trúc (1), xử lý bên trong (2).</li>
+      <li><b>Đề 07 – C6</b> <span class="pair-tag">Black: 1,3,4 | White: 2 | Exp: 5</span><br>
+        Black-box: reqs/use cases/user stories (1), sai lệch yêu cầu (3), functional &amp; non-functional (4). White-box: architecture/code (2).</li>
+      <li><b>Đề 06 – C6</b> <span class="pair-tag">1-a, 2-a, 3-a, 4-b</span><br>
+        Nâng cấp OS (1), vá bảo mật (2), nâng cấp DBMS (3) → <b>Regression (a)</b> · Xác nhận bug đã fix (4) → <b>Confirmation (b)</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Nhóm 6: Testing Quadrants &amp; Risk Mitigation (2 câu)</h2>
+    <ul>
+      <li><b>ISTQB Set A – C34</b> <span class="pair-tag">1C, 2A, 3B, 4D</span><br>
+        Component (2) ↔ Q1 (A) · Functional (3) ↔ Q2 (B) · Usability (1) ↔ Q3 (C) · Reliability (4) ↔ Q4 (D)</li>
+      <li><b>ISTQB Set B – C34</b> <span class="pair-tag">1B, 2A, 3D, 4C</span><br>
+        Slow response/loop (1) ↔ Performance testing (B) · Consumers change preferences (2) ↔ Risk acceptance (A) · Flooding server room (3) ↔ Risk transfer (D) · Patients above certain age (4) ↔ BVA (C)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Nhóm 7: Test Tools &amp; Traceability (3 câu)</h2>
+    <ul>
+      <li><b>ISTQB Set B – C39</b> <span class="pair-tag">1C, 2D, 3B, 4A</span><br>
+        Workflow tracking (1) ↔ DevOps (C) · Communication (2) ↔ Collaboration (D) · Virtual machines (3) ↔ Scalability &amp; deployment standardization (B) · Support reviews (4) ↔ Static testing tools (A)</li>
+      <li><b>Đề 02 – C36</b> <span class="pair-tag">1-B, 2-A, 3-D, 4-C</span><br>
+        Performance &amp; dynamic (1-B) · Execution &amp; logging (2-A: Coverage) · Management (3-D: CM) · Static testing (4-C: Static analysis)</li>
+      <li><b>Đề 03 – C16</b> <span class="pair-tag">1D, 2B, 3A, 4C</span><br>
+        Regression selection (1-D: Impact analysis) · Assess completion (2-B: Auditable) · Coverage (3-A) · Stakeholder status (4-C: Understandable reports)</li>
+    </ul>
+  </div>
+
+  <!-- PHẦN 4: GIẢI THÍCH LOGIC 7 NHÓM -->
+  <h1 id="giai-thich">PHẦN 4: Mẹo tư duy 1 dòng để nhớ 7 nhóm câu nối</h1>
+
+  <div class="card">
+    <ul>
+      <li><b>1. Test Activities:</b> <em>Analysis</em> = "Test CÁI GÌ?" (basis → conditions) · <em>Design</em> = "Test NHƯ THẾ NÀO?" (cases, coverage items) · <em>Implementation</em> = "CHUẨN BỊ CHẠY" (procedures, schedule, tạo data/scripts) · <em>Completion</em> = "TỔNG KẾT" (reusable testware, change requests).</li>
+      <li><b>2. Test Levels:</b> Đi từ nhỏ → lớn: <em>Component</em> (logic code) → <em>Integration</em> (giao tiếp/interface) → <em>System</em> (business rules/toàn hệ thống) → <em>Acceptance</em> (nhu cầu kinh doanh của user).</li>
+      <li><b>3. Quy trình Review:</b> Đúng trình tự buổi họp: <em>Planning</em> (lên kế hoạch, chọn người/exit criteria) → <em>Initiate</em> (phát tài liệu) → <em>Individual</em> (tự soi tìm lỗi) → <em>Communication</em> (họp bàn) → <em>Fixing &amp; reporting</em> (log &amp; cập nhật trạng thái).</li>
+      <li><b>4. Vai trò &amp; Loại Review:</b> <em>Manager</em> (tiền/người) · <em>Review Leader</em> (chủ trì) · <em>Facilitator</em> (điều phối họp) · <em>Scribe</em> (thư ký). Loại: <em>Walkthrough</em> = educating/training · <em>Technical</em> = consensus/brainstorm · <em>Inspection</em> = formal nhất.</li>
+      <li><b>5. Kỹ thuật &amp; Regression:</b> <em>Black-box</em> nhìn ngoài (requirements) · <em>White-box</em> mổ trong (code). Kiểm bug vừa sửa = <em>Confirmation</em>; kiểm tác dụng phụ sau nâng cấp = <em>Regression</em>.</li>
+      <li><b>6. Quadrants &amp; Risk:</b> Q1 (Tech+Dev: Unit) · Q2 (Biz+Dev: Functional) · Q3 (Biz+Product: Usability/Exploratory) · Q4 (Tech+Product: Perf/Reliability). Rủi ro ngoài tầm kiểm soát → <em>Acceptance</em>; thiên tai/ngập lụt → <em>Transfer</em> (bảo hiểm/cloud); ngưỡng tuổi → <em>BVA</em>.</li>
+      <li><b>7. Tools &amp; Traceability:</b> Workflow → <em>DevOps</em> · Chat/Wiki → <em>Collaboration</em> · VM/Docker → <em>Scalability &amp; standardization</em>. Traceability giúp biết sửa 1 chỗ ảnh hưởng test nào (<em>Impact analysis</em>) và kiểm toán được tiến độ (<em>Auditable</em>).</li>
+    </ul>
+  </div>
+</main>
+
+<script>
+function toggleTheme() {
+  document.body.classList.toggle("light");
+  const isL = document.body.classList.contains("light");
+  document.getElementById("tbtn").textContent = isL ? "🌙 Tối" : "☀️ Sáng";
+  try { localStorage.setItem("onnhanh_theme", isL ? "light" : "dark"); } catch(e){}
+}
+if (localStorage.getItem("onnhanh_theme") === "light") toggleTheme();
+
+function filterCards(q) {
+  const term = q.trim().toLowerCase();
+  document.querySelectorAll(".card li").forEach(li => {
+    if (!term) { li.classList.remove("hidden"); return; }
+    li.classList.toggle("hidden", !li.textContent.toLowerCase().includes(term));
+  });
+}
+</script>
+</body>
+</html>
